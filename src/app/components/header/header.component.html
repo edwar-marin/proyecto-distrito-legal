@@ -1,68 +1,119 @@
 <header class="header-container">
-  <div class="logo">
-    <img src="assets/Logo3.png" alt="Logo Distritolegal" />
+
+  <!-- LOGO -->
+   <div class="logo">
+  <a routerLink="/">
+    <img src="assets/Logo-Distrito-Legal.webp" alt="Logo">
+  </a>
   </div>
 
-  <!-- Botón hamburguesa -->
+  <!-- MENÚ PRINCIPAL (DESKTOP) -->
+  <nav class="menu-desktop">
+    <ul>
+
+      <li><a routerLink="/">Inicio</a></li>
+
+      <li class="has-submenu">
+        
+        <a href="#">Áreas <span class="arrow">▼</span></a>
+        <ul class="submenu">
+          <li><a routerLink="/derecho-bancario">Derecho Bancario</a></li>
+          <li><a routerLink="/penal">Derecho Penal</a></li>
+          <li><a routerLink="/civil">Derecho Civil</a></li>
+          <li><a routerLink="/laboral">Derecho Laboral</a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <a href="#">Servicios <span class="arrow">▼</span></a>
+        <ul class="submenu">
+          <li><a routerLink="/segunda-oportunidad">Ley de Segunda Oportunidad</a></li>
+          <li><a routerLink="/clausulas-abusivas">Cláusulas Abusivas</a></li>
+          <li><a routerLink="/seguros-vida">Seguros de Vida</a></li>
+          <li><a routerLink="/gastos-hipotecarios">Gastos Hipotecarios</a></li>
+          <li><a routerLink="/reclamaciones">Reclamaciones</a></li>
+          <li><a routerLink="/subvenciones-ayudas">Subvenciones y Ayudas</a></li>
+          <li><a routerLink="/kit-digital">Kit Digital</a></li>
+          <li><a routerLink="/incapacidad-permanente">Incapacidad Permanente</a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        
+        <a href="#">Quiénes somos <span class="arrow">▼</span></a>
+        <ul class="submenu">
+          <li><a routerLink="/xavi-abat">Xavi Abat</a></li>
+          <li><a routerLink="/lawtips">Lawtips</a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        
+        <a href="#">Blog <span class="arrow">▼</span></a>
+        <ul class="submenu">
+          <li><a routerLink="/modelos-legales">Modelos Legales</a></li>
+        </ul>
+      </li>
+
+    </ul>
+  </nav>
+
+  <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
   <div class="menu-btn" (click)="toggleMenu()">
     &#9776;
   </div>
+
 </header>
 
-<!-- MENÚ DESPLEGABLE -->
+
+<!-- ==========================
+     MENÚ MÓVIL DESPLEGABLE
+=========================== -->
 <nav class="menu-dropdown" *ngIf="menuOpen">
   <ul>
 
-    <li><a routerLink="/">Inicio</a></li>
+    <li><a routerLink="/" (click)="toggleMenu()">Inicio</a></li>
 
     <!-- ÁREAS -->
     <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('areas')">
-        Áreas
-      </div>
+      <div class="dropdown-btn" (click)="toggleSubmenu('areas')">Áreas</div>
       <ul class="submenu" *ngIf="submenus.areas">
-        <li><a routerLink="/bancario">Derecho Bancario</a></li>
-        <li><a routerLink="/penal">Derecho Penal</a></li>
-        <li><a routerLink="/civil">Derecho Civil</a></li>
-        <li><a routerLink="/laboral">Derecho Laboral</a></li>
+        <li><a routerLink="/derecho-bancario" (click)="toggleMenu()">Derecho Bancario</a></li>
+        <li><a routerLink="/penal" (click)="toggleMenu()">Derecho Penal</a></li>
+        <li><a routerLink="/civil" (click)="toggleMenu()">Derecho Civil</a></li>
+        <li><a routerLink="/laboral" (click)="toggleMenu()">Derecho Laboral</a></li>
       </ul>
     </li>
 
     <!-- SERVICIOS -->
     <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('servicios')">
-        Servicios
-      </div>
+      <div class="dropdown-btn" (click)="toggleSubmenu('servicios')">Servicios</div>
       <ul class="submenu" *ngIf="submenus.servicios">
-        <li><a routerLink="/segunda-oportunidad">Ley de Segunda Oportunidad</a></li>
-        <li><a routerLink="/clausulas-abusivas">Cláusulas Abusivas en Hipoteca</a></li>
-        <li><a routerLink="/seguros-vida">Seguros de Vida en Hipotecas</a></li>
-        <li><a routerLink="/gastos-hipotecarios">Gastos Hipotecarios</a></li>
-        <li><a routerLink="/reclamaciones">Reclamaciones</a></li>
-        <li><a routerLink="/subvenciones-ayudas">Subvenciones y Ayudas</a></li>
-        <li><a routerLink="/kit-digital">Kit Digital</a></li>
-        <li><a routerLink="/incapacidad-permanente">Incapacidad permanente</a></li>
+        <li><a routerLink="/segunda-oportunidad" (click)="toggleMenu()">Ley de Segunda Oportunidad</a></li>
+        <li><a routerLink="/clausulas-abusivas" (click)="toggleMenu()">Cláusulas Abusivas</a></li>
+        <li><a routerLink="/seguros-vida" (click)="toggleMenu()">Seguros de Vida</a></li>
+        <li><a routerLink="/gastos-hipotecarios" (click)="toggleMenu()">Gastos Hipotecarios</a></li>
+        <li><a routerLink="/reclamaciones" (click)="toggleMenu()">Reclamaciones</a></li>
+        <li><a routerLink="/subvenciones-ayudas" (click)="toggleMenu()">Subvenciones y Ayudas</a></li>
+        <li><a routerLink="/kit-digital" (click)="toggleMenu()">Kit Digital</a></li>
+        <li><a routerLink="/incapacidad-permanente" (click)="toggleMenu()">Incapacidad Permanente</a></li>
       </ul>
     </li>
 
-    <!-- QUIENES SOMOS -->
+    <!-- QUIÉNES SOMOS -->
     <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('quienes')">
-        Quiénes somos
-      </div>
+      <div class="dropdown-btn" (click)="toggleSubmenu('quienes')">Quiénes somos</div>
       <ul class="submenu" *ngIf="submenus.quienes">
-        <li><a routerLink="/xavi-abat">Xavi Abat</a></li>
-        <li><a routerLink="/lawtips">Lawtips</a></li>
+        <li><a routerLink="/xavi-abat" (click)="toggleMenu()">Xavi Abat</a></li>
+        <li><a routerLink="/lawtips" (click)="toggleMenu()">Lawtips</a></li>
       </ul>
     </li>
 
     <!-- BLOG -->
     <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('blog')">
-        Blog
-      </div>
+      <div class="dropdown-btn" (click)="toggleSubmenu('blog')">Blog</div>
       <ul class="submenu" *ngIf="submenus.blog">
-        <li><a routerLink="/modelos-legales">Modelos Legales</a></li>
+        <li><a routerLink="/modelos-legales" (click)="toggleMenu()">Modelos Legales</a></li>
       </ul>
     </li>
 

@@ -1,0 +1,315 @@
+/* ============================================================
+    ESTILOS GENERALES DE LA PÁGINA
+============================================================ */
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Arial', sans-serif;
+  color: #222;
+}
+
+section {
+  padding: 60px 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  font-weight: 800;
+  color: #14243c;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* ============================================================
+    1. HERO
+============================================================ */
+
+.db-hero {
+  position: relative;
+  height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+.db-hero-bg img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.db-hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  background: rgba(0,0,0,0.45);
+  padding: 25px 40px;
+  border-radius: 12px;
+  max-width: 650px;
+}
+
+.db-hero-content h1 {
+  color: white;
+  font-size: 2.8rem;
+}
+
+.db-hero-content p {
+  color: #e3e3e3;
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+/* ============================================================
+    2. ASESORAMIENTO
+============================================================ */
+
+.db-asesoramiento {
+  background: #f5f7fa;
+  text-align: center;
+}
+
+.db-asesoramiento h2 {
+  margin-bottom: 35px;
+}
+
+.db-asesoramiento-list {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.db-asesoramiento-list .item {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.db-asesoramiento-list h3 {
+  font-size: 1.4rem;
+  color: #14243c;
+  margin-bottom: 8px;
+}
+
+
+/* ============================================================
+    3. BANNER PUBLICIDAD
+============================================================ */
+
+.db-banner {
+  background: #14243c;
+  text-align: center;
+  color: white;
+}
+
+.db-banner-box {
+  max-width: 650px;
+  margin: auto;
+}
+
+.db-banner-box h2 {
+  color: white;
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
+
+.db-banner-box p {
+  color: #dcdcdc;
+  font-size: 1.2rem;
+}
+
+.db-banner-box button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #ffffff;
+  color: #14243c;
+  font-weight: 800;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.db-banner-box button:hover {
+  background: #d9d9d9;
+}
+
+/* ============================================================
+    4. COMPONENTE RESULTADOS
+============================================================ */
+
+.db-resultados {
+  padding-top: 0;
+}
+
+/* ============================================================
+    5. COMPONENTE SERVICIOS
+============================================================ */
+
+.db-servicios {
+  padding-top: 0;
+}
+
+/* ============================================================
+    6. EXPERTOS
+============================================================ */
+
+.db-expertos {
+  background: #f7f7f7;
+}
+
+.expertos-grid {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.card-experto {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card-experto .img-box {
+  width: 160px;
+  height: 160px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.card-experto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-experto h3 {
+  font-size: 1.5rem;
+  color: #14243c;
+}
+
+.card-experto p {
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* ============================================================
+    7. FAQ
+============================================================ */
+
+.db-faq {
+  background: white;
+  max-width: 900px;
+  margin: auto;
+}
+
+.db-faq h2 {
+  margin-bottom: 35px;
+}
+
+.faq-item {
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.faq-item h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #14243c;
+}
+
+/* ============================================================
+    8. COMPONENTE CLIENTES
+============================================================ */
+
+.db-clientes {
+  padding-top: 30px;
+}
+
+/* ============================================================
+    9. OTRAS ESPECIALIDADES
+============================================================ */
+
+.db-otras {
+  background: #f5f5f5;
+}
+
+.otras-grid {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card-otra {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card-otra h3 {
+  font-size: 1.4rem;
+  color: #14243c;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+    RESPONSIVE
+============================================================ */
+
+@media (max-width: 900px) {
+  .db-asesoramiento-list {
+    grid-template-columns: 1fr;
+  }
+
+  .expertos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .otras-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .db-hero-content h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .db-hero {
+    height: 60vh;
+  }
+
+  .db-hero-content {
+    padding: 20px;
+  }
+
+  .db-hero-content h1 {
+    font-size: 1.9rem;
+  }
+
+  section {
+    padding: 45px 15px;
+  }
+}
