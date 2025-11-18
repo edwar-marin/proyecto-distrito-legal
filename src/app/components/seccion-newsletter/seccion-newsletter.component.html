@@ -1,0 +1,51 @@
+<section class="newsletter-section">
+  <div class="newsletter-container">
+
+    <!-- TITULO -->
+    <div class="newsletter-text">
+      <h2>Newsletter <span>distrito | LEGAL</span></h2>
+      <p>
+        Todo el dinero que puedes RECLAMAR y todas las AYUDAS que puedes solicitar 💰  
+        <br>
+        <strong>En solo 2 minutos 🧠</strong>
+      </p>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form class="newsletter-form" (submit)="suscribirse()">
+      
+      <!-- EMAIL -->
+      <input 
+        type="email" 
+        placeholder="Ingresa tu correo electrónico"
+        [(ngModel)]="email"
+        name="email"
+        required
+      />
+
+      <!-- CHECKBOX -->
+      <label class="checkbox-container">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="aceptaPoliticas"
+          name="aceptaPoliticas"
+          required
+        />
+        He leído y acepto la <a href="/privacidad" target="_blank">política de privacidad</a> y las <a href="/terminos" target="_blank">condiciones de uso</a>.
+      </label>
+
+      <!-- BREVO INFO -->
+      <small class="brevo-info">
+        Usamos <strong>Brevo</strong> como plataforma de marketing. 
+        <a href="https://www.brevo.com/es/legal/privacidad/" target="_blank">Leer la Política de privacidad de Brevo</a>.
+      </small>
+
+      <!-- BOTON -->
+      <button type="submit" [disabled]="!aceptaPoliticas">
+        Suscribirme
+      </button>
+
+    </form>
+
+  </div>
+</section>

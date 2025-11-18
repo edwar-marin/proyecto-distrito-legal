@@ -9,5 +9,26 @@
 </head>
 <body>
   <app-root></app-root>
+
+  <!-- Instagram Embed -->
+  <script async src="//www.instagram.com/embed.js"></script>
+
+  <!-- Facebook SDK -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v17.0">
+  </script>
+
 </body>
 </html>
+<script>
+function scrollCarrusel(btn, direction) {
+  const carrusel = btn.parentElement.querySelector(".carrusel-container");
+  const amount = 350; // distancia a desplazar
+  carrusel.scrollBy({
+    left: direction * amount,
+    behavior: "smooth"
+  });
+}
+</script>
+

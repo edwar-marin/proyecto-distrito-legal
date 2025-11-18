@@ -1,0 +1,59 @@
+<section class="home-section section-options">
+  <div class="botones-servicios">
+
+    <!-- Botones de pestañas -->
+    <button 
+      [class.active]="tabActiva === 'bancarios'" 
+      (click)="seleccionar('bancarios')">
+      Bancarios
+    </button>
+
+    <button 
+      [class.active]="tabActiva === 'reclamaciones'" 
+      (click)="seleccionar('reclamaciones')">
+      Reclamaciones
+    </button>
+
+    <button 
+      [class.active]="tabActiva === 'laboral'" 
+      (click)="seleccionar('laboral')">
+      Laboral
+    </button>
+
+    <button 
+      [class.active]="tabActiva === 'civil'" 
+      (click)="seleccionar('civil')">
+      Civil
+    </button>
+
+    <!-- Botones que redirigen -->
+    <button (click)="irA('/quienes-somos')">Sobre Nosotros</button>
+    <button (click)="irA('/blog')">Blog</button>
+    <button (click)="irA('/contacto')">Contactar Ahora</button>
+
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<div class="galeria">
+  <div class="grid-servicios">
+    <div class="card" *ngFor="let s of obtenerServiciosFiltrados()">
+
+      <div class="card-img">
+        <img [src]="s.imagen" alt="{{ s.nombre }}">
+      </div>
+
+      <!-- TÍTULO SIEMPRE VISIBLE -->
+      <div class="card-titulo">
+        <h3>{{ s.nombre }}</h3>
+      </div>
+
+      <!-- BOTÓN QUE SOLO APARECE EN HOVER -->
+      <div class="card-overlay">
+        <button>Ver más</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

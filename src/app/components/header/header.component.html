@@ -1,0 +1,70 @@
+<header class="header-container">
+  <div class="logo">
+    <img src="assets/Logo3.png" alt="Logo Distritolegal" />
+  </div>
+
+  <!-- Botón hamburguesa -->
+  <div class="menu-btn" (click)="toggleMenu()">
+    &#9776;
+  </div>
+</header>
+
+<!-- MENÚ DESPLEGABLE -->
+<nav class="menu-dropdown" *ngIf="menuOpen">
+  <ul>
+
+    <li><a routerLink="/">Inicio</a></li>
+
+    <!-- ÁREAS -->
+    <li>
+      <div class="dropdown-btn" (click)="toggleSubmenu('areas')">
+        Áreas
+      </div>
+      <ul class="submenu" *ngIf="submenus.areas">
+        <li><a routerLink="/bancario">Derecho Bancario</a></li>
+        <li><a routerLink="/penal">Derecho Penal</a></li>
+        <li><a routerLink="/civil">Derecho Civil</a></li>
+        <li><a routerLink="/laboral">Derecho Laboral</a></li>
+      </ul>
+    </li>
+
+    <!-- SERVICIOS -->
+    <li>
+      <div class="dropdown-btn" (click)="toggleSubmenu('servicios')">
+        Servicios
+      </div>
+      <ul class="submenu" *ngIf="submenus.servicios">
+        <li><a routerLink="/segunda-oportunidad">Ley de Segunda Oportunidad</a></li>
+        <li><a routerLink="/clausulas-abusivas">Cláusulas Abusivas en Hipoteca</a></li>
+        <li><a routerLink="/seguros-vida">Seguros de Vida en Hipotecas</a></li>
+        <li><a routerLink="/gastos-hipotecarios">Gastos Hipotecarios</a></li>
+        <li><a routerLink="/reclamaciones">Reclamaciones</a></li>
+        <li><a routerLink="/subvenciones-ayudas">Subvenciones y Ayudas</a></li>
+        <li><a routerLink="/kit-digital">Kit Digital</a></li>
+        <li><a routerLink="/incapacidad-permanente">Incapacidad permanente</a></li>
+      </ul>
+    </li>
+
+    <!-- QUIENES SOMOS -->
+    <li>
+      <div class="dropdown-btn" (click)="toggleSubmenu('quienes')">
+        Quiénes somos
+      </div>
+      <ul class="submenu" *ngIf="submenus.quienes">
+        <li><a routerLink="/xavi-abat">Xavi Abat</a></li>
+        <li><a routerLink="/lawtips">Lawtips</a></li>
+      </ul>
+    </li>
+
+    <!-- BLOG -->
+    <li>
+      <div class="dropdown-btn" (click)="toggleSubmenu('blog')">
+        Blog
+      </div>
+      <ul class="submenu" *ngIf="submenus.blog">
+        <li><a routerLink="/modelos-legales">Modelos Legales</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</nav>

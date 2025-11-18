@@ -1,0 +1,78 @@
+.section-resultados {
+  background: #ffffff;   /* ← FONDO BLANCO */
+  color: #14243c;
+  padding: 40px 10px;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fila {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+/* ======== CARD ======== */
+.resultado-card {
+  background: rgba(20, 36, 60);   /* ← FONDO AZUL OSCURO */
+  color: white;                   /* ← TEXTO BLANCO */
+  padding: 20px 30px;
+  border-radius: 50px;
+  text-align: center;
+  min-width: 260px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.resultado-card h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.resultado-card p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* Tamaños especiales */
+.resultado-grande {
+  min-width: 500px;
+}
+
+.resultado-xl {
+  min-width: 340px;
+}
+
+.fila-centro {
+  justify-content: center;
+}
+
+/* ======== FRASE CENTRAL ======== */
+.frase {
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(20, 36, 60);  /* ← COLOR PEDIDO */
+  margin: 40px 0;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 600px) {
+  .resultado-grande {
+    min-width: 100%;
+  }
+
+  .resultado-xl {
+    min-width: 100%;
+  }
+
+  .resultado-card h3 {
+    font-size: 1.5rem;
+  }
+}

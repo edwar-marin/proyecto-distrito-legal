@@ -1,0 +1,119 @@
+.newsletter-section {
+  background: rgba(185, 186, 186, 0.5);
+  padding: 40px 20px;
+  color: #000000; /* TEXTO NEGRO */
+}
+
+.newsletter-container {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+/* TITULO */
+.newsletter-text h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #000000; /* negro */
+}
+
+.newsletter-text p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  opacity: 0.95;
+  line-height: 1.5;
+  color: #000000; /* negro */
+}
+
+/* FORMULARIO */
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+/* INPUT */
+.newsletter-form input[type="email"] {
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: 2px solid #000000; /* borde negro elegante */
+  width: 340px;
+  max-width: 100%;
+  outline: none;
+  font-size: 1rem;
+  color: #000000; /* texto del input negro */
+  background: #ffffff;
+}
+
+/* CHECKBOX */
+.checkbox-container {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 600px;
+  color: #000000; /* negro */
+}
+
+.checkbox-container input {
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+.checkbox-container a {
+  color: rgba(20, 36, 60);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* BREVO INFO */
+.brevo-info {
+  font-size: 0.85rem;
+  color: #000000;
+  max-width: 600px;
+  line-height: 1.4;
+}
+
+.brevo-info a {
+  color: rgba(20, 36, 60);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* BOTON */
+.newsletter-form button {
+  background: #000000;     /* FONDO NEGRO */
+  color: #ffffff;          /* TEXTO BLANCO */
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-transform: uppercase;
+}
+
+.newsletter-form button:hover {
+  background: #222222;   /* negro un poco más claro */
+}
+
+.newsletter-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .newsletter-text h2 {
+    font-size: 1.9rem;
+  }
+
+  .newsletter-form input[type="email"] {
+    width: 100%;
+  }
+
+  .checkbox-container {
+    text-align: left;
+  }
+}

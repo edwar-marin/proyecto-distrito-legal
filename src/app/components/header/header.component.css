@@ -1,0 +1,74 @@
+/* Header principal */
+.header-container {
+  width: 100%;
+  max-width: 100%;
+  background-color: rgba(185, 186, 186);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  box-sizing: border-box; /* ← Esto evita que el padding expanda el ancho */
+}
+
+
+/* Logo */
+.logo img {
+  height: 45px;
+  max-width: 100%;
+}
+
+/* Botón hamburguesa */
+.menu-btn {
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Menú desplegable */
+.menu-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: white;
+  border-radius: 8px;
+  width: 240px;
+  padding: 10px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  max-width: 90vw;
+}
+
+.menu-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-dropdown li {
+  padding: 12px 20px;
+}
+
+.menu-dropdown a {
+  text-decoration: none;
+  color: black;
+}
+
+.menu-dropdown li:hover {
+  background: #f2f2f2;
+}
+
+/* Botón de submenú */
+.dropdown-btn {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Submenús internos */
+.submenu {
+  background: #f8f8f8;
+  padding-left: 20px;
+}
+
+.submenu li {
+  padding: 8px 20px;
+}
