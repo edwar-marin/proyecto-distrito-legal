@@ -1,121 +1,111 @@
-<header class="header-container">
+<mat-sidenav-container class="sidenav-container">
 
-  <!-- LOGO -->
-   <div class="logo">
-  <a routerLink="/">
-    <img src="assets/Logo-Distrito-Legal.webp" alt="Logo">
-  </a>
-  </div>
-
-  <!-- MENÚ PRINCIPAL (DESKTOP) -->
-  <nav class="menu-desktop">
-    <ul>
-
-      <li><a routerLink="/">Inicio</a></li>
-
-      <li class="has-submenu">
+    <mat-sidenav #sidenav mode="over" class="menu-mobile" [fixedInViewport]="true">
+      <div class="sidenav-header">
+            <button mat-icon-button class="sidenav-close-btn" (click)="sidenav.toggle()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
         
-        <a href="#">Áreas <span class="arrow">▼</span></a>
-        <ul class="submenu">
-          <li><a routerLink="/derecho-bancario">Derecho Bancario</a></li>
-          <li><a routerLink="/penal">Derecho Penal</a></li>
-          <li><a routerLink="/civil">Derecho Civil</a></li>
-          <li><a routerLink="/laboral">Derecho Laboral</a></li>
-        </ul>
-      </li>
+        <mat-nav-list>
+            
+            <a mat-list-item routerLink="/" (click)="closeSidenav()">Inicio</a>
 
-      <li class="has-submenu">
-        <a href="#">Servicios <span class="arrow">▼</span></a>
-        <ul class="submenu">
-          <li><a routerLink="/segunda-oportunidad">Ley de Segunda Oportunidad</a></li>
-          <li><a routerLink="/clausulas-abusivas">Cláusulas Abusivas</a></li>
-          <li><a routerLink="/seguros-vida">Seguros de Vida</a></li>
-          <li><a routerLink="/gastos-hipotecarios">Gastos Hipotecarios</a></li>
-          <li><a routerLink="/reclamaciones">Reclamaciones</a></li>
-          <li><a routerLink="/subvenciones-ayudas">Subvenciones y Ayudas</a></li>
-          <li><a routerLink="/kit-digital">Kit Digital</a></li>
-          <li><a routerLink="/incapacidad-permanente">Incapacidad Permanente</a></li>
-        </ul>
-      </li>
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Áreas</mat-panel-title>
+                </mat-expansion-panel-header>
+                <a mat-list-item routerLink="/derecho-bancario" (click)="closeSidenav()">Derecho Bancario</a>
+                <a mat-list-item routerLink="/penal" (click)="closeSidenav()">Derecho Penal</a>
+                <a mat-list-item routerLink="/civil" (click)="closeSidenav()">Derecho Civil</a>
+                <a mat-list-item routerLink="/laboral" (click)="closeSidenav()">Derecho Laboral</a>
+            </mat-expansion-panel>
 
-      <li class="has-submenu">
-        
-        <a href="#">Quiénes somos <span class="arrow">▼</span></a>
-        <ul class="submenu">
-          <li><a routerLink="/xavi-abat">Xavi Abat</a></li>
-          <li><a routerLink="/lawtips">Lawtips</a></li>
-        </ul>
-      </li>
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Servicios</mat-panel-title>
+                </mat-expansion-panel-header>
+                <a mat-list-item routerLink="/segunda-oportunidad" (click)="closeSidenav()">Ley de Segunda Oportunidad</a>
+                <a mat-list-item routerLink="/clausulas-abusivas" (click)="closeSidenav()">Cláusulas Abusivas</a>
+                <a mat-list-item routerLink="/seguros-vida" (click)="closeSidenav()">Seguros de Vida</a>
+                <a mat-list-item routerLink="/gastos-hipotecarios" (click)="closeSidenav()">Gastos Hipotecarios</a>
+                <a mat-list-item routerLink="/reclamaciones" (click)="closeSidenav()">Reclamaciones</a>
+                <a mat-list-item routerLink="/subvenciones-ayudas" (click)="closeSidenav()">Subvenciones y Ayudas</a>
+                <a mat-list-item routerLink="/kit-digital" (click)="closeSidenav()">Kit Digital</a>
+                <a mat-list-item routerLink="/incapacidad-permanente" (click)="closeSidenav()">Incapacidad Permanente</a>
+            </mat-expansion-panel>
 
-      <li class="has-submenu">
-        
-        <a href="#">Blog <span class="arrow">▼</span></a>
-        <ul class="submenu">
-          <li><a routerLink="/modelos-legales">Modelos Legales</a></li>
-        </ul>
-      </li>
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Quiénes somos</mat-panel-title>
+                </mat-expansion-panel-header>
+                <a mat-list-item routerLink="/xavi-abat" (click)="closeSidenav()">Xavi Abat</a>
+                <a mat-list-item routerLink="/lawtips" (click)="closeSidenav()">Lawtips</a>
+            </mat-expansion-panel>
 
-    </ul>
-  </nav>
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Blog</mat-panel-title>
+                </mat-expansion-panel-header>
+                <a mat-list-item routerLink="/modelos-legales" (click)="closeSidenav()">Modelos Legales</a>
+            </mat-expansion-panel>
 
-  <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
-  <div class="menu-btn" (click)="toggleMenu()">
-    &#9776;
-  </div>
-
-</header>
+            </mat-nav-list>
+    </mat-sidenav>
 
 
-<!-- ==========================
-     MENÚ MÓVIL DESPLEGABLE
-=========================== -->
-<nav class="menu-dropdown" *ngIf="menuOpen">
-  <ul>
+    <mat-sidenav-content class="content-area">
 
-    <li><a routerLink="/" (click)="toggleMenu()">Inicio</a></li>
+        <mat-toolbar color="primary" class="header-toolbar mat-elevation-z4">
+            
+            <a routerLink="/" class="logo-link">
+                <img src="assets/Logo-Distrito-Legal.webp" alt="Distritolegal Logo" class="logo-img">
+            </a>
 
-    <!-- ÁREAS -->
-    <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('areas')">Áreas</div>
-      <ul class="submenu" *ngIf="submenus.areas">
-        <li><a routerLink="/derecho-bancario" (click)="toggleMenu()">Derecho Bancario</a></li>
-        <li><a routerLink="/penal" (click)="toggleMenu()">Derecho Penal</a></li>
-        <li><a routerLink="/civil" (click)="toggleMenu()">Derecho Civil</a></li>
-        <li><a routerLink="/laboral" (click)="toggleMenu()">Derecho Laboral</a></li>
-      </ul>
-    </li>
+            <span class="spacer"></span>
 
-    <!-- SERVICIOS -->
-    <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('servicios')">Servicios</div>
-      <ul class="submenu" *ngIf="submenus.servicios">
-        <li><a routerLink="/segunda-oportunidad" (click)="toggleMenu()">Ley de Segunda Oportunidad</a></li>
-        <li><a routerLink="/clausulas-abusivas" (click)="toggleMenu()">Cláusulas Abusivas</a></li>
-        <li><a routerLink="/seguros-vida" (click)="toggleMenu()">Seguros de Vida</a></li>
-        <li><a routerLink="/gastos-hipotecarios" (click)="toggleMenu()">Gastos Hipotecarios</a></li>
-        <li><a routerLink="/reclamaciones" (click)="toggleMenu()">Reclamaciones</a></li>
-        <li><a routerLink="/subvenciones-ayudas" (click)="toggleMenu()">Subvenciones y Ayudas</a></li>
-        <li><a routerLink="/kit-digital" (click)="toggleMenu()">Kit Digital</a></li>
-        <li><a routerLink="/incapacidad-permanente" (click)="toggleMenu()">Incapacidad Permanente</a></li>
-      </ul>
-    </li>
+            <nav class="menu-desktop">
+                <a mat-button routerLink="/">Inicio</a>
 
-    <!-- QUIÉNES SOMOS -->
-    <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('quienes')">Quiénes somos</div>
-      <ul class="submenu" *ngIf="submenus.quienes">
-        <li><a routerLink="/xavi-abat" (click)="toggleMenu()">Xavi Abat</a></li>
-        <li><a routerLink="/lawtips" (click)="toggleMenu()">Lawtips</a></li>
-      </ul>
-    </li>
+                <button mat-button [matMenuTriggerFor]="areasMenu">Áreas <mat-icon>keyboard_arrow_down</mat-icon></button>
+                <mat-menu #areasMenu="matMenu">
+                    <a mat-menu-item routerLink="/derecho-bancario">Derecho Bancario</a>
+                    <a mat-menu-item routerLink="/penal">Derecho Penal</a>
+                    <a mat-menu-item routerLink="/civil">Derecho Civil</a>
+                    <a mat-menu-item routerLink="/laboral">Derecho Laboral</a>
+                </mat-menu>
 
-    <!-- BLOG -->
-    <li>
-      <div class="dropdown-btn" (click)="toggleSubmenu('blog')">Blog</div>
-      <ul class="submenu" *ngIf="submenus.blog">
-        <li><a routerLink="/modelos-legales" (click)="toggleMenu()">Modelos Legales</a></li>
-      </ul>
-    </li>
+                <button mat-button [matMenuTriggerFor]="serviciosMenu">Servicios <mat-icon>keyboard_arrow_down</mat-icon></button>
+                <mat-menu #serviciosMenu="matMenu">
+                    <a mat-menu-item routerLink="/segunda-oportunidad">Ley de Segunda Oportunidad</a>
+                    <a mat-menu-item routerLink="/clausulas-abusivas">Cláusulas Abusivas</a>
+                    <a mat-menu-item routerLink="/seguros-vida">Seguros de Vida</a>
+                    <a mat-menu-item routerLink="/gastos-hipotecarios">Gastos Hipotecarios</a>
+                    <a mat-menu-item routerLink="/reclamaciones">Reclamaciones</a>
+                    <a mat-menu-item routerLink="/subvenciones-ayudas">Subvenciones y Ayudas</a>
+                    <a mat-menu-item routerLink="/kit-digital">Kit Digital</a>
+                    <a mat-menu-item routerLink="/incapacidad-permanente">Incapacidad Permanente</a>
+                </mat-menu>
 
-  </ul>
-</nav>
+                <button mat-button [matMenuTriggerFor]="quienesMenu">Quiénes somos <mat-icon>keyboard_arrow_down</mat-icon></button>
+                <mat-menu #quienesMenu="matMenu">
+                    <a mat-menu-item routerLink="/xavi-abat">Xavi Abat</a>
+                    <a mat-menu-item routerLink="/lawtips">Lawtips</a>
+                </mat-menu>
+                
+                <button mat-button [matMenuTriggerFor]="blogMenu">Blog <mat-icon>keyboard_arrow_down</mat-icon></button>
+                <mat-menu #blogMenu="matMenu">
+                    <a mat-menu-item routerLink="/modelos-legales">Modelos Legales</a>
+                </mat-menu>
+                
+                <a mat-button routerLink="/contacto">Contacto</a> 
+            </nav>
+            
+            <button mat-icon-button class="menu-btn-mobile" (click)="sidenav.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
+        </mat-toolbar>
+
+        </mat-sidenav-content>
+
+</mat-sidenav-container>
