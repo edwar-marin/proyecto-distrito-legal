@@ -1,186 +1,181 @@
-/* =============================
-   HEADER GENERAL
-============================= */
-.header-container {
-  width: 100%;
-  background: rgb(185, 186, 186);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 40px;
-  position: relative;
-  z-index: 100;
+/* ======================================================== */
+/* 🛠️ PALETA DE COLORES SOLICITADA */
+/* ======================================================== */
+/* Fondo Principal (Header): #494949 */ 
+/* Texto Principal (Header): #FFFFFF */
+/* Hover (Fondo Crema): #F5EFE6 */ 
+/* Texto Hover: #494949 */
+/* Texto Submenú: #494949 */
+
+
+/* ======================================================== */
+/* 🖥️ 1. TOOLBAR / ESCRITORIO (.header-toolbar) */
+/* ======================================================== */
+
+.spacer {
+    /* Esta regla ocupa todo el espacio disponible, empujando los elementos siguientes (el menú)
+       hacia el extremo derecho de la barra de herramientas. */
+    flex: 1 1 auto; 
 }
 
-/* LOGO */
-.logo img {
-  height: 55px;
+.header-toolbar {
+    /* Fondo Gris Oscuro */
+    background-color: #494949; 
+    /* Texto en Blanco Puro para alto contraste */
+    color: #FFFFFF; 
+    
+    padding: 15px 40px;
+    height: auto; 
+    min-height: 64px; 
 }
 
-/* =============================
-   MENÚ DESKTOP
-============================= */
+/* ... (resto de estilos de logo y spacer sin cambios de color) ... */
+
+/* ======================================================== */
+/* 🖥️ 2. MENÚ DESKTOP (.menu-desktop) */
+/* ======================================================== */
+
 .menu-desktop {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+    display: flex;
+    gap: 15px;
+    align-items: center;
 }
 
-.menu-desktop ul {
-  display: flex;
-  gap: 45px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Estilo de los enlaces/botones principales */
+.menu-desktop .mat-button {
+    /* Texto en blanco sobre el fondo oscuro */
+    color: #FFFFFF; 
+    font-size: 1.05rem; 
+    font-weight: 700;
+    transition: background-color 0.2s, color 0.2s; /* Transición suave */
 }
 
-.menu-desktop li {
-  position: relative;
-  font-weight: 700;
+/* 🎯 HOVER: Fondo Crema y Texto Oscuro */
+.menu-desktop .mat-button:hover, 
+.menu-desktop .mat-button:focus {
+    /* Fondo Crema */
+    background-color: #F5EFE6;
+    /* Texto Gris Oscuro para contrastar con el fondo crema */
+    color: #494949; 
+    border-radius: 4px;
 }
 
-.menu-desktop a,
-.menu-desktop li {
-  text-decoration: none;
-  color: black;
-  font-size: 1.20rem;
-  font-weight: 700;
-  cursor: pointer;
+/* Estilo del icono (flecha) en los enlaces con submenú */
+.menu-desktop .mat-icon {
+    font-size: 18px;
+    transition: color 0.2s; /* Aseguramos que el color transicione */
+    /* Icono en blanco por defecto */
+    color: #FFFFFF; 
 }
 
-.menu-desktop a:hover {
-  opacity: 0.7;
+/* 🎯 HOVER: El icono debe cambiar de color junto con el texto */
+.menu-desktop .mat-button:hover .mat-icon, 
+.menu-desktop .mat-button:focus .mat-icon {
+    /* Icono Gris Oscuro sobre fondo crema */
+    color: #494949; 
 }
 
-/* =============================
-   SUBMENÚ DESKTOP
-============================= */
-.has-submenu > .submenu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: white;
-  border-radius: 10px;
-  min-width: 220px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-  padding: 10px 0;
-  z-index: 300;
+/* Enlace de Contacto simple (también debe seguir el esquema de color) */
+.menu-desktop a[routerLink="/contacto"] {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+.menu-desktop a[routerLink="/contacto"]:hover {
+    background-color: #F5EFE6;
+    color: #494949;
+    border-radius: 4px;
 }
 
-.has-submenu:hover > .submenu,
-.has-submenu > .submenu:hover {
-  display: block;
+
+/* ======================================================== */
+/* 🖥️ 3. SUBMENÚ DESKTOP (mat-menu) */
+/* ======================================================== */
+
+/* Fondo del Submenú */
+.mat-menu-panel {
+    background-color: #FFFFFF; /* Fondo blanco */
 }
 
-.submenu li a {
-  display: block;
-  padding: 12px 20px;
-  color: black;
-  font-weight: 500;
-  font-size: 1rem;
+.mat-menu-item {
+    /* Texto en Gris Oscuro (Texto Principal) */
+    color: #494949; 
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
 }
 
-.submenu li a:hover {
-  background: #f5f5f5;
+.mat-menu-item:hover {
+    /* Fondo Crema para hover en los submenús */
+    background-color: #F5EFE6; 
 }
 
-/* =============================
-   BOTÓN HAMBURGUESA (MÓVIL)
-============================= */
-.menu-btn {
-  font-size: 32px;
-  cursor: pointer;
-  display: none;  /* oculto en desktop */
-}
-
-/* =============================
-   MENÚ MÓVIL
-============================= */
-.menu-dropdown {
-  display: block;
-  position: absolute;
-  top: 80px;
-  right: 20px;
-  width: 260px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-  z-index: 500;
-  padding: 15px 0;
-}
-
-.menu-dropdown ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.menu-dropdown li {
-  padding: 14px 20px;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.menu-dropdown li:hover {
-  background: #f0f0f0;
-}
-
-/* === Submenú móvil === */
-.dropdown-btn {
-  cursor: pointer;
+.header-toolbar {
+  z-index: 10000 !important;
   position: relative;
 }
 
-.dropdown-btn::after {
-  content: "▼";
-  float: right;
-  font-size: 0.8rem;
+/* ======================================================== */
+/* 📱 4. MENÚ MÓVIL (Sidenav) - Botón Hamburguesa */
+/* ======================================================== */
+
+.header-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10000 !important;
 }
 
-.menu-dropdown .submenu {
-  display: none;
-  background: #fafafa;
-  padding-left: 18px;
+.menu-mobile {
+    width: 260px;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    padding-top: 15px;
+    
+    /* SOLUCIÓN: Z-INDEX ALTO para superponerse a todo */
+    z-index: 9999 !important; 
 }
 
-.dropdown-btn.open + .submenu {
-  display: block;
+
+/* Estilos para el botón de la hamburguesa en la barra superior */
+.menu-btn-mobile {
+    display: none; /* Oculto por defecto en escritorio */
+    /* CORRECCIÓN: Aseguramos el color del icono del burger sea blanco */
+    color: #FFFFFF;
+    z-index: 1000 !important;
 }
 
-.menu-dropdown .submenu li {
-  padding: 10px 20px;
-  font-weight: 500;
+
+/* 🎯 NUEVO: Estilos para la 'X' de cierre dentro del menú lateral */
+.sidenav-header {
+    /* Padding para separar la 'X' de los bordes del sidenav */
+    padding: 10px 10px 0 10px; 
+    /* Alinea el botón de la 'X' a la derecha */
+    display: flex;
+    justify-content: flex-end;
 }
 
-/* =============================
-   RESPONSIVE
-============================= */
+.sidenav-close-btn .mat-icon {
+    /* El icono de cierre tiene el color oscuro del texto del menú para que se vea sobre el fondo blanco */
+    color: #494949; 
+    font-size: 24px;
+}
+
+/* ======================================================== */
+/* 📱 5. RESPONSIVE (Media Query) */
+/* ======================================================== */
 @media (max-width: 900px) {
-  .menu-desktop {
-    display: none;
-  }
+    /* OCULTAR Escritorio */
+    .menu-desktop {
+        display: none;
+    }
 
-  .menu-btn {
-    display: block;
-  }
-
-  .logo img {
-    height: 48px;
-  }
-}
-.has-submenu > a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.arrow {
-  font-size: 0.8rem;
-  transition: transform 0.2s ease;
-}
-
-/* Flecha rota cuando el submenu está abierto */
-.has-submenu:hover .arrow {
-  transform: rotate(180deg);
+    /* MOSTRAR Móvil */
+    .menu-btn-mobile {
+        /* Cambia el estado a visible */
+        display: block; 
+    }
+    
+    /* Ajustes de padding y tamaño */
+    .header-toolbar {
+        padding: 8px 16px; 
+    }
 }
